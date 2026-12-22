@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How the model works · Central Bank Chair</title>
+<meta name="title-ru" content="Как устроена модель · Кресло центробанка">
+<script>(function(){try{var l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("kc-lang");if(l==="en"||l==="ru")document.documentElement.lang=l;}catch(e){}})();</script>
+<meta name="theme-color" content="#f7f5f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230e6b5c'/%3E%3Cpath d='M8 22 L14 15 L18 18 L24 10' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=3">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 12 L6 7 L9 9.5 L14 3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-l="ru">Кресло центробанка</span><span data-l="en">Central Bank Chair</span></a>
+    <div class="top-right">
+      <button class="lang-btn" type="button" aria-label="Switch language / Сменить язык"><span data-l="ru">EN</span><span data-l="en">RU</span></button>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav"><span data-l="ru">Меню</span><span data-l="en">Menu</span></button>
+    </div>
+    <nav class="nav" id="nav">
+      <a href="/"><span data-l="ru">Игра</span><span data-l="en">Game</span></a>
+      <a href="/model/" aria-current="page"><span data-l="ru">Как устроена модель</span><span data-l="en">How the model works</span></a>
+      <a href="/o-proekte/"><span data-l="ru">О проекте</span><span data-l="en">About</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page">
+  <aside data-l="ru">
+    <a href="#start">Стартовые цифры</a>
+    <a href="#hod">Что происходит за ход</a>
+    <a href="#sobytiya">События и два кризиса</a>
+    <a href="#neft">Нефть</a>
+    <a href="#kurs">Курс и резервы</a>
+    <a href="#urovni">Уровни сложности</a>
+    <a href="#prognoz">Прогноз</a>
+    <a href="#ochki">Как считаются очки</a>
+    <a href="#povtor">Повтор и сравнение</a>
+    <a href="#granitsy">Чего модель не умеет</a>
+  </aside>
+  <article class="prose" data-l="ru">
+    <h1>Как устроена модель</h1>
+    <p>Игра начинается с настоящих цифр Азербайджана на осень 2026 года. Дальше их меняют шесть простых правил из учебника экономики. Это не прогноз: настоящая экономика намного сложнее.</p>
+
+    <h2 id="start">Стартовые цифры</h2>
+    <table>
+      <tr><th>Показатель</th><th>Значение</th><th>Откуда</th></tr>
+      <tr><td>Учётная ставка ЦБ Азербайджана</td><td class="num">6,5 %</td><td>Решение ЦБА 29.10.2026, ставка держится с 04.02.2026. <a href="https://www.cbar.az/infoblocks/corridor_percent?language=en" rel="noopener">cbar.az</a>, <a href="https://interfax.com/newsroom/top-stories/116926/" rel="noopener">Interfax</a></td></tr>
+      <tr><td>Цель ЦБ по инфляции</td><td class="num">4 ± 2 %</td><td>ЦБА, там же</td></tr>
+      <tr><td>Инфляция за 12 месяцев</td><td class="num">5,5 %</td><td>Сентябрь 2026, данные Госкомстата, которые ЦБА приводит в решении 29.10.2026</td></tr>
+      <tr><td>Безработица</td><td class="num">5,2 %</td><td>Госкомстат Азербайджана, предварительные данные 2026. <a href="https://www.stat.gov.az/source/labour/?lang=en" rel="noopener">stat.gov.az</a></td></tr>
+      <tr><td>Курс маната</td><td class="num">1,70 ₼ за $</td><td>Официальный курс ЦБА, держится на 1,70 весь 2026 год. <a href="https://www.cbar.az/" rel="noopener">cbar.az</a></td></tr>
+    </table>
+    <p>Всё, что дальше, считает модель. Резервы и нефть в игре это просто индексы: 100 значит «как в начале игры». Под каждой цифрой видно, как она изменилась за месяц.</p>
+
+    <h2 id="hod">Что происходит за ход</h2>
+    <p><b>1. Ставка действует с опозданием.</b> Банки меняют проценты по кредитам не сразу. Поэтому «работающая» ставка каждый месяц проходит только часть пути к вашей: на обычном уровне 1/6, на лёгком 1/4, на сложном 1/8.</p>
+    <span class="formula">работающая ставка += (ваша ставка − работающая ставка) / 6</span>
+    <p><b>2. Экономика тормозит или разгоняется.</b> Если ставка высокая, кредиты дорогие и люди тратят меньше. «Разрыв» показывает, насколько экономика сейчас выше или ниже нормы.</p>
+    <span class="formula">разрыв = 0,9 × разрыв − 0,11 × (работающая ставка − 1,5 − ожидания) + события + шум</span>
+    <p>На обычном уровне вместо 0,11 стоит 0,25, то есть экономика сильнее реагирует на ставку.</p>
+    <p><b>3. Чего ждут люди.</b> Если люди верят ЦБ, они ждут инфляцию около 4 % и не задирают цены. Доверие растёт, когда инфляция в цели, и падает, когда нет.</p>
+    <span class="formula">ожидания = 0,9 × ожидания + 0,1 × (доверие × 4 + (1 − доверие) × инфляция)</span>
+    <p><b>4. Инфляция</b> тянется к тому, чего ждут люди. Она растёт, когда экономика перегрета (это кривая Филлипса) и когда дорожает импорт.</p>
+    <span class="formula">инфляция += 0,10 × (ожидания − инфляция) + 0,05 × разрыв + события + курс + шум</span>
+    <p>На обычном уровне вместо 0,05 стоит 0,12.</p>
+    <p><b>5. Безработица</b> (закон Оукена): когда экономика на 1 % ниже нормы, безработица на 0,35 пункта выше обычных 5,2 %.</p>
+    <span class="formula">безработица = 5,2 − 0,35 × разрыв</span>
+    <p><b>6. Цены и кредиты.</b> Корзина продуктов в начале стоит 100 манат и дорожает вместе с инфляцией. Кредит в банке в игре стоит ставку ЦБ плюс 8,5 % (наше допущение).</p>
+
+    <h2 id="sobytiya">События и два кризиса</h2>
+    <p>В каждой игре два кризиса: нефть дешевеет (где-то с 6 по 9 месяц) и продукты дорожают (где-то с 14 по 17 месяц). Остальные события случайные.</p>
+    <p>Вся игра задаётся одним числом, сидом. Тот же сид даёт ту же игру, поэтому её можно переиграть или отправить другу.</p>
+
+    <h2 id="neft">Нефть</h2>
+    <p>Нефть это главное, что Азербайджан продаёт другим странам. Когда она дешевеет, в страну приходит меньше долларов, резервы тают и экономика тормозит. Нефть в игре это индекс, а не настоящая цена барреля.</p>
+
+    <h2 id="kurs">Курс и резервы</h2>
+    <p>ЦБ держит манат около 1,70 за доллар и для этого продаёт доллары из резервов. Если ставка почти не выше инфляции, хранить деньги в манатах невыгодно, люди покупают доллары и резервы тают. Дешёвая нефть тоже съедает резервы.</p>
+    <span class="formula">резервы += 1,4 × (ставка − инфляция − 1) + события + шум</span>
+    <p>Если резервы кончились, манат дешевеет на 30 % (девальвация), и цены растут. Так было по-настоящему в 2015 году: после падения нефти манат обесценили дважды. Прогноз предупредит, если резервы скоро кончатся.</p>
+
+    <h2 id="urovni">Уровни сложности</h2>
+    <table>
+      <tr><th></th><th>Лёгкий</th><th>Обычный</th><th>Сложный</th></tr>
+      <tr><td>Ставка доходит до экономики</td><td class="num" data-h="Лёгкий">≈ 4 мес.</td><td class="num" data-h="Обычный">≈ 6 мес.</td><td class="num" data-h="Сложный">≈ 8 мес.</td></tr>
+      <tr><td>Резервы на старте</td><td class="num" data-h="Лёгкий">110</td><td class="num" data-h="Обычный">100</td><td class="num" data-h="Сложный">85</td></tr>
+      <tr><td>Сила кризисов</td><td class="num" data-h="Лёгкий">×0,85</td><td class="num" data-h="Обычный">×1,3</td><td class="num" data-h="Сложный">×1,3</td></tr>
+      <tr><td>Случайные события</td><td class="num" data-h="Лёгкий">35 % месяцев</td><td class="num" data-h="Обычный">45 %</td><td class="num" data-h="Сложный">60 %</td></tr>
+      <tr><td>Случайный шум</td><td class="num" data-h="Лёгкий">×0,6</td><td class="num" data-h="Обычный">×1</td><td class="num" data-h="Сложный">×1,4</td></tr>
+      <tr><td>Сила ставки и спроса (шаги 2 и 4)</td><td class="num" data-h="Лёгкий">0,11 и 0,05</td><td class="num" data-h="Обычный">0,25 и 0,12</td><td class="num" data-h="Сложный">0,11 и 0,05</td></tr>
+    </table>
+    <p>Одна ставка на всю игру не сработает: высокая оставит людей без работы, низкая не спасёт манат. Ставку надо поднимать, когда пришёл кризис, и снижать, когда он прошёл. Очки на всех уровнях считаются одинаково.</p>
+
+    <h2 id="prognoz">Прогноз</h2>
+    <p>Под ставкой есть прогноз на три месяца, если ставку не менять. На графике это пунктир. Прогноз не знает будущих случайных событий, поэтому может ошибаться, как настоящие экономисты.</p>
+
+    <h2 id="ochki">Как считаются очки</h2>
+    <ul>
+      <li>Инфляция в цели 2–6 %: +3 очка за месяц.</li>
+      <li>Инфляция вне цели: минус расстояние до края цели. Инфляция 7,5 % стоит −1,5. Не больше −4 за месяц.</li>
+      <li>Безработица 6 % и ниже: +1. Выше: минус лишние пункты, 6,8 % стоит −0,8.</li>
+      <li>Девальвация: −15.</li>
+    </ul>
+    <p>После каждого хода видно, за что вы получили или потеряли очки.</p>
+    <table>
+      <tr><th>Оценка</th><th>Условие</th></tr>
+      <tr><td class="num">A</td><td>Без девальвации, инфляция в цели 20 месяцев и больше, 75 очков и больше</td></tr>
+      <tr><td class="num">B</td><td>Без девальвации и 20 месяцев в цели, но меньше 75 очков (обычно из-за безработицы). Или от 14 до 19 месяцев в цели</td></tr>
+      <tr><td class="num">C</td><td>Без девальвации, меньше 14 месяцев в цели</td></tr>
+      <tr><td class="num">D</td><td>Была девальвация</td></tr>
+    </table>
+
+    <h2 id="povtor">Повтор и сравнение</h2>
+    <p>«Сыграть этот же сценарий» повторяет те же события. Прошлая попытка видна серой линией, а в конце есть таблица: что было в первый раз и что во второй.</p>
+    <p>«Поделиться» отправляет оценку, очки и ссылку. Друг может сыграть тот же сценарий и сравнить результаты.</p>
+
+    <h2 id="granitsy">Чего модель не умеет</h2>
+    <p>В модели нет бюджета, нефтяного фонда, зарплат и многого другого. Числа в формулах подобраны вручную, поэтому это не прогноз для Азербайджана. Игра показывает главное: как работает ставка, почему она действует не сразу и почему ЦБ важно доверие.</p>
+    <div class="note">Это учебная игра. Она не советует, куда вкладывать деньги.</div>
+  </article>
+
+  <aside data-l="en">
+    <a href="#en-start">Starting figures</a>
+    <a href="#en-turn">What happens each turn</a>
+    <a href="#en-events">Events and two crises</a>
+    <a href="#en-oil">Oil</a>
+    <a href="#en-fx">Exchange rate and reserves</a>
+    <a href="#en-levels">Difficulty levels</a>
+    <a href="#en-forecast">Forecast</a>
+    <a href="#en-score">How the score works</a>
+    <a href="#en-replay">Replay and comparison</a>
+    <a href="#en-limits">What the model cannot do</a>
+  </aside>
+  <article class="prose" data-l="en">
+    <h1>How the model works</h1>
+    <p>The game starts from real figures for Azerbaijan in autumn 2026. After that six simple rules from an economics textbook change them. It is not a forecast: the real economy is much more complex.</p>
+
+    <h2 id="en-start">Starting figures</h2>
+    <table>
+      <tr><th>Indicator</th><th>Value</th><th>Source</th></tr>
+      <tr><td>Central Bank of Azerbaijan policy rate</td><td class="num">6.5%</td><td>CBAR decision of 29.10.2026, the rate has held since 04.02.2026. <a href="https://www.cbar.az/infoblocks/corridor_percent?language=en" rel="noopener">cbar.az</a>, <a href="https://interfax.com/newsroom/top-stories/116926/" rel="noopener">Interfax</a></td></tr>
+      <tr><td>Inflation target</td><td class="num">4 ± 2%</td><td>CBAR, same source</td></tr>
+      <tr><td>Inflation over 12 months</td><td class="num">5.5%</td><td>September 2026, State Statistics Committee data quoted by CBAR in its 29.10.2026 decision</td></tr>
+      <tr><td>Unemployment</td><td class="num">5.2%</td><td>State Statistics Committee of Azerbaijan, preliminary 2026 data. <a href="https://www.stat.gov.az/source/labour/?lang=en" rel="noopener">stat.gov.az</a></td></tr>
+      <tr><td>Manat exchange rate</td><td class="num">1.70 ₼ per $</td><td>Official CBAR rate, held at 1.70 throughout 2026. <a href="https://www.cbar.az/" rel="noopener">cbar.az</a></td></tr>
+    </table>
+    <p>Everything after that is worked out by the model. Reserves and oil in the game are just indexes: 100 means "as at the start". Under each figure you see how it changed over the month.</p>
+
+    <h2 id="en-turn">What happens in one turn</h2>
+    <p><b>1. The rate works with a delay.</b> Banks do not change loan rates at once. So each month the "working" rate only moves part of the way to yours: 1/6 on Normal, 1/4 on Easy, 1/8 on Hard.</p>
+    <span class="formula">working rate += (your rate − working rate) / 6</span>
+    <p><b>2. The economy slows down or speeds up.</b> When the rate is high, loans are expensive and people spend less. The "gap" shows how far the economy is above or below normal.</p>
+    <span class="formula">gap = 0.9 × gap − 0.11 × (working rate − 1.5 − expectations) + events + noise</span>
+    <p>On Normal it is 0.25 instead of 0.11, so the economy reacts more strongly to the rate.</p>
+    <p><b>3. What people expect.</b> If people trust the central bank, they expect inflation near 4% and do not push prices up. Trust grows when inflation is on target and falls when it is not.</p>
+    <span class="formula">expectations = 0.9 × expectations + 0.1 × (trust × 4 + (1 − trust) × inflation)</span>
+    <p><b>4. Inflation</b> moves toward what people expect. It rises when the economy overheats (the Phillips curve) and when imports get more expensive.</p>
+    <span class="formula">inflation += 0.10 × (expectations − inflation) + 0.05 × gap + events + exchange rate + noise</span>
+    <p>On Normal it is 0.12 instead of 0.05.</p>
+    <p><b>5. Unemployment</b> (Okun's law): when the economy is 1% below normal, unemployment is 0.35 points above the usual 5.2%.</p>
+    <span class="formula">unemployment = 5.2 − 0.35 × gap</span>
+    <p><b>6. Prices and loans.</b> A basket of food costs 100 manat at the start and gets dearer with inflation. A bank loan in the game costs the central bank rate plus 8.5% (our assumption).</p>
+
+    <h2 id="en-events">Events and two crises</h2>
+    <p>Every game has two crises: oil gets cheaper (around months 6 to 9) and food gets dearer (around months 14 to 17). Other events are random.</p>
+    <p>The whole game comes from one number, the seed. The same seed gives the same game, so you can replay it or send it to a friend.</p>
+
+    <h2 id="en-oil">Oil</h2>
+    <p>Oil is the main thing Azerbaijan sells abroad. When it gets cheaper, fewer dollars come in, reserves shrink and the economy slows. Oil in the game is an index, not the real price of a barrel.</p>
+
+    <h2 id="en-fx">Exchange rate and reserves</h2>
+    <p>The central bank keeps the manat near 1.70 per dollar by selling dollars from its reserves. If the rate is barely above inflation, keeping money in manat does not pay, people buy dollars and reserves shrink. Cheap oil also eats reserves.</p>
+    <span class="formula">reserves += 1.4 × (rate − inflation − 1) + events + noise</span>
+    <p>If reserves run out, the manat loses 30% (a devaluation) and prices go up. This really happened in 2015: after oil fell, the manat was devalued twice. The forecast warns you if reserves are about to run out.</p>
+
+    <h2 id="en-levels">Difficulty levels</h2>
+    <table>
+      <tr><th></th><th>Easy</th><th>Normal</th><th>Hard</th></tr>
+      <tr><td>Rate reaches the economy in</td><td class="num" data-h="Easy">≈ 4 mo</td><td class="num" data-h="Normal">≈ 6 mo</td><td class="num" data-h="Hard">≈ 8 mo</td></tr>
+      <tr><td>Reserves at the start</td><td class="num" data-h="Easy">110</td><td class="num" data-h="Normal">100</td><td class="num" data-h="Hard">85</td></tr>
+      <tr><td>Crisis strength</td><td class="num" data-h="Easy">×0.85</td><td class="num" data-h="Normal">×1.3</td><td class="num" data-h="Hard">×1.3</td></tr>
+      <tr><td>Random events</td><td class="num" data-h="Easy">35% of months</td><td class="num" data-h="Normal">45%</td><td class="num" data-h="Hard">60%</td></tr>
+      <tr><td>Random noise</td><td class="num" data-h="Easy">×0.6</td><td class="num" data-h="Normal">×1</td><td class="num" data-h="Hard">×1.4</td></tr>
+      <tr><td>Strength of rate and demand (steps 2 and 4)</td><td class="num" data-h="Easy">0.11 and 0.05</td><td class="num" data-h="Normal">0.25 and 0.12</td><td class="num" data-h="Hard">0.11 and 0.05</td></tr>
+    </table>
+    <p>One rate for the whole game will not work: a high one costs jobs, a low one will not save the manat. Raise the rate when a crisis comes and lower it when it is over. Points are counted the same way on every level.</p>
+
+    <h2 id="en-forecast">Forecast</h2>
+    <p>Under the rate there is a three month forecast if you keep the rate the same. On the chart it is a dashed line. The forecast does not know future random events, so it can be wrong, just like real economists.</p>
+
+    <h2 id="en-score">How the score works</h2>
+    <ul>
+      <li>Inflation inside the 2–6% target: +3 points a month.</li>
+      <li>Inflation outside the target: minus the distance past the edge. Inflation at 7.5% costs −1.5. Never more than −4 a month.</li>
+      <li>Unemployment at 6% or lower: +1. Higher: minus the excess, 6.8% costs −0.8.</li>
+      <li>Devaluation: −15.</li>
+    </ul>
+    <p>After every turn you see what you gained or lost points for.</p>
+    <table>
+      <tr><th>Grade</th><th>Condition</th></tr>
+      <tr><td class="num">A</td><td>No devaluation, inflation on target for 20 months or more, 75 points or more</td></tr>
+      <tr><td class="num">B</td><td>No devaluation and 20 months on target but under 75 points (usually because of unemployment). Or 14 to 19 months on target</td></tr>
+      <tr><td class="num">C</td><td>No devaluation, under 14 months on target</td></tr>
+      <tr><td class="num">D</td><td>There was a devaluation</td></tr>
+    </table>
+
+    <h2 id="en-replay">Replay and comparison</h2>
+    <p>"Play this same scenario" repeats the same events. Your last try shows as a grey line, and at the end a table compares both tries.</p>
+    <p>"Share" sends your grade, points and a link. A friend can play the same scenario and compare with you.</p>
+
+    <h2 id="en-limits">What the model cannot do</h2>
+    <p>The model has no budget, no oil fund, no wages and much more. The numbers in the formulas were picked by hand, so it is not a forecast for Azerbaijan. The game shows the main idea: how the rate works, why it acts with a delay and why trust matters to a central bank.</p>
+    <div class="note">This is a learning game. It does not tell you where to invest.</div>
+  </article>
+</main>
+
+<footer><div class="wrap"><span><span data-l="ru">Идея и проект: Айлин Гараева</span><span data-l="en">Idea and project: Aylin Garayeva</span></span><span><a href="/"><span data-l="ru">К игре</span><span data-l="en">Back to the game</span></a></span></div></footer>
+<script src="/assets/nav.js?v=3"></script>
+</body>
+</html>
