@@ -490,7 +490,7 @@
   function b64d(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return decodeURIComponent(escape(atob(s))); }
   function shareUrl(sm) {
     var o = { v: 2, g: sm.g, s: Math.round(sm.score), b: sm.inBand, d: sm.deval, p: Math.round(sm.price * 10), u: Math.round(sm.avgU * 10), df: cfg.diff, sd: cfg.seed, i: sm.s.infl.map(function (v) { return Math.round(v * 10); }) };
-    return location.origin + "/?r=" + b64e(JSON.stringify(o)) + "&lang=" + lang();
+    return location.href.split(/[?#]/)[0] + "?r=" + b64e(JSON.stringify(o)) + "&lang=" + lang();
   }
   function share() {
     var sm = cur.sm, url = shareUrl(sm), text = t().shareText(sm.g.charAt(0), sm.inBand, Math.round(sm.score)), st = $("#share-status");
